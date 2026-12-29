@@ -75,3 +75,15 @@ site/
 .cache/
 
 .claude/settings.local.json
+
+# Docker development environment build artifacts
+/build/
+/.pio/
+/code/test/build-sdl/
+
+# Generated PlatformIO-compatible libraries
+/.pio-local-libs/
+
+# Automatically generated PlatformIO VS Code configuration
+/.vscode/c_cpp_properties.json
+/.vscode/launch.json

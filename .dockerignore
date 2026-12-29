@@ -1,0 +1,14 @@
+.git
+.pio
+.pio-local-libs
+build
+code/test/build
+code/test/build-sdl
+code/test/_deps
+code/tools/venv
+ArduinoOutput*
+.claude/settings.local.json
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+**/__pycache__
+**/*.log

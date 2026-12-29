@@ -1,0 +1,59 @@
+{
+    "name": "Phoenix T41 Development",
+
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+
+    "remoteUser": "vscode",
+    "updateRemoteUserUID": true,
+
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/Phoenix,type=bind",
+    "workspaceFolder": "/workspaces/Phoenix",
+
+    "runArgs": [
+        "--privileged"
+    ],
+
+    "mounts": [
+        "source=/dev,target=/dev,type=bind",
+        "source=phoenix-pio-core,target=/home/vscode/.platformio,type=volume",
+        "source=phoenix-arduino,target=/home/vscode/.arduino15,type=volume",
+        "source=phoenix-arduino-libraries,target=/home/vscode/Arduino,type=volume",
+        "source=phoenix-claude,target=/home/vscode/.claude,type=volume"
+    ],
+
+    "containerEnv": {
+        "PLATFORMIO_CORE_DIR": "/home/vscode/.platformio"
+    },
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cmake-tools",
+                "platformio.platformio-ide",
+                "eamodio.gitlens",
+                "anthropic.claude-code"
+            ],
+
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "platformio-ide.useBuiltinPIOCore": false,
+                "platformio-ide.customPATH": "/opt/venv/bin",
+                "cmake.configureOnOpen": false,
+                "cmake.sourceDirectory": "${workspaceFolder}/code/test",
+                "files.exclude": {
+                    "**/.pio": true
+                }
+            }
+        }
+    },
+
+    "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+    "shutdownAction": "stopContainer"
+
+
+}

@@ -62,6 +62,38 @@ cmake ../ && make
 ctest --output-on-failure
 ```
 
+## Containerized Development Environment
+
+A VS Code development container provides the firmware and test toolchains. See
+[DEVELOPMENT.md](DEVELOPMENT.md) for setup, uploading, troubleshooting and known limitations.
+
+- **Workspace**: `/workspaces/Phoenix` (run the commands below from here, inside the container)
+- **Target**: Teensy 4.1 at 600 MHz
+
+| Task | Command |
+| --- | --- |
+| Production build | `pio run -e phoenix` |
+| Hardware test build | `pio run -e <environment>` |
+| Arduino CLI build (same board options as CI) | `bash scripts/build-firmware.sh` |
+| Build and run unit tests | `bash scripts/build-tests.sh` |
+| Upload (needs authorization) | `pio run -e phoenix -t upload` |
+| Build, upload and monitor (needs authorization) | `pio run -e phoenix -t upload -t monitor` |
+| Prepare OpenAudio for PlatformIO | `bash scripts/prepare-openaudio.sh` |
+| Install firmware dependencies | `bash .devcontainer/setup-firmware.sh` |
+
+Hardware test environments: `test_main_and_front_panel`, `test_bpf_board`, `test_lpf_board`,
+`test_rf_board`, `test_atu_board`, `test_dual_clock`, `i2c_scan`.
+
+### Rules for this environment
+- **Do not upload firmware to physical hardware without explicit user authorization.** This
+  includes the hardware test environments.
+- Do not use the `flash-radio` skill until it has been updated for this environment.
+- Never run firmware builds with `sudo`.
+- Do not modify generated files: `.pio/`, `.pio-local-libs/`, `.vscode/c_cpp_properties.json` or
+  `.vscode/launch.json`. Change `platformio.ini` or the generating script instead.
+- Do not commit credentials, generated binaries or local configuration files.
+- Hardware debugging and the SDL simulator have not been validated; do not report them as working.
+
 ## Key Development Patterns
 
 ### State Machine Architecture

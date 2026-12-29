@@ -1,0 +1,83 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "T41: Build Firmware",
+            "type": "shell",
+            "command": "pio run -e ${input:firmwareEnvironment}",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "T41: Upload Firmware",
+            "type": "shell",
+            "command": "pio run -e ${input:firmwareEnvironment} -t upload",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "T41: Build, Upload and Monitor",
+            "type": "shell",
+            "command": "pio run -e ${input:firmwareEnvironment} -t upload -t monitor",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "T41: Serial Monitor",
+            "type": "shell",
+            "command": "pio device monitor -e ${input:firmwareEnvironment}",
+            "problemMatcher": []
+        },
+        {
+            "label": "T41: Clean Firmware",
+            "type": "shell",
+            "command": "pio run -e ${input:firmwareEnvironment} -t clean",
+            "problemMatcher": []
+        },
+        {
+            "label": "T41: Build All Firmware Environments",
+            "type": "shell",
+            "command": "pio run -e phoenix -e test_main_and_front_panel -e test_bpf_board -e test_lpf_board -e test_rf_board -e test_atu_board -e test_dual_clock -e i2c_scan",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "T41: Arduino CLI Build",
+            "type": "shell",
+            "command": "bash scripts/build-firmware.sh",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "T41: Build and Run Unit Tests",
+            "type": "shell",
+            "command": "bash scripts/build-tests.sh",
+            "group": "test",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "T41: Run Existing Unit Tests",
+            "type": "shell",
+            "command": "ctest --test-dir code/test/build --output-on-failure",
+            "group": "test",
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "firmwareEnvironment",
+            "type": "pickString",
+            "description": "Select T41 firmware environment",
+            "options": [
+                "phoenix",
+                "test_main_and_front_panel",
+                "test_bpf_board",
+                "test_lpf_board",
+                "test_rf_board",
+                "test_atu_board",
+                "test_dual_clock",
+                "i2c_scan"
+            ],
+            "default": "phoenix"
+        }
+    ]
+}
