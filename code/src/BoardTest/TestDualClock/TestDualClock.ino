@@ -386,7 +386,7 @@ void loop() {
       fsel.trim(); // remove any \r \n whitespace at the end of the String
       // Convert to int
       long f_kHz = fsel.toInt();
-      SetSSBTXVFOFrequency((f_kHz*1000L)*100L);
+      SetSSBTXVFOFrequency((int64_t)f_kHz*1000*100);
   }
   if (selection == "RX"){
       Serial.println("Enter the RX frequency in kHz");
@@ -395,7 +395,7 @@ void loop() {
       fsel.trim(); // remove any \r \n whitespace at the end of the String
       // Convert to int
       long f_kHz = fsel.toInt();
-      SetSSBRXVFOFrequency((f_kHz*1000L)*100L);
+      SetSSBRXVFOFrequency((int64_t)f_kHz*1000*100);
   }
   if (selection == "CW"){
       Serial.println("Enter the CW frequency in kHz");
@@ -404,7 +404,7 @@ void loop() {
       fsel.trim(); // remove any \r \n whitespace at the end of the String
       // Convert to int
       long f_kHz = fsel.toInt();
-      SetCWTXVFOFrequency((f_kHz*1000L)*100L);
+      SetCWTXVFOFrequency((int64_t)f_kHz*1000*100);
   } else if (selection != "TX" && selection != "RX") {
       Serial.print("Invalid selection: '");
       Serial.print(selection);
