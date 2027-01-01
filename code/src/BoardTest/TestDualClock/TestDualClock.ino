@@ -319,7 +319,7 @@ errno_t InitVFOs(void){
     si5351.drive_strength(SI5351_CLK3, SI5351_DRIVE_CURRENT);
     si5351.drive_strength(SI5351_CLK4, SI5351_DRIVE_CURRENT);
     si5351.drive_strength(SI5351_CLK5, SI5351_DRIVE_CURRENT);
-    si5351.drive_strength(SI5351_CLK6, SI5351_DRIVE_CURRENT);
+    si5351.drive_strength(SI5351_CLK6, SI5351_DRIVE_2MA); // CW: match SI5351_DRIVE_CURRENT_CW in the firmware
     si5351.drive_strength(SI5351_CLK7, SI5351_DRIVE_CURRENT);
 
     Serial.println("Set ms sources");
